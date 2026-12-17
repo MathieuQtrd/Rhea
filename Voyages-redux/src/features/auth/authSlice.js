@@ -95,6 +95,14 @@ const authSlice = createSlice({
     // Reducers synchrones
     reducers: {
         // logout
+        logout(state) {
+            state.user = null
+            state.token = null 
+            state.status = 'waiting'
+            state.error = null 
+            localStorage.removeItem('user')
+            localStorage.removeItem('token')
+        }
 
         // suppression des messages d'erreurs
 
@@ -156,4 +164,5 @@ const authSlice = createSlice({
 
 // export du reducer redux
 // sera utilisé dans configureStore() app/store
+export const { logout } = authSlice.actions;
 export default authSlice.reducer
